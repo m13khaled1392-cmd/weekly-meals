@@ -1,6 +1,6 @@
 // يفتح من الجوال أولًا، ويجيب أحدث نسخة في الخلفية للمرة الجاية
-const C='meals-e98e29b2',FILES=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/BalooBhaijaan2-arabic.woff2", "fonts/BalooBhaijaan2-latin.woff2", "fonts/ReadexPro-arabic.woff2", "fonts/ReadexPro-latin.woff2"];
-addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
+const C='meals-10541b20',FILES=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/BalooBhaijaan2-arabic.woff2", "fonts/BalooBhaijaan2-latin.woff2", "fonts/ReadexPro-arabic.woff2", "fonts/ReadexPro-latin.woff2"];
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('meals-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(registration.scope))return;
   const key=r.mode==='navigate'?registration.scope:r;

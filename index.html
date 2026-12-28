@@ -61,7 +61,7 @@ main{padding-block:8px 90px}.tools{margin-bottom:12px}.tools button:not(.pri){ba
 .rcs{margin-bottom:12px}.rcs li{border:0;padding:4px 0}.rcs li button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:start}
 input[type=checkbox]{accent-color:var(--fill)}
 main h3{font-size:15px;font-weight:600;margin:18px 4px 8px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:4px;margin-bottom:12px}.seg button{background:none;font-weight:600;padding-inline:4px}.seg [aria-selected=true]{background:var(--soft);color:var(--red)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:4px;margin-bottom:12px}.seg.ks{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.seg button{background:none;font-weight:600;padding-inline:4px}.seg [aria-selected=true]{background:var(--soft);color:var(--red)}
 .lst{background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:4px 14px;box-shadow:0 4px 18px var(--sh)}
 .li{display:flex;align-items:center;gap:10px;min-height:60px;padding:7px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}.li b{font-weight:600}.li small{display:block}
 .tick{flex:1;display:flex;align-items:center;gap:12px;background:none;padding:4px 0;text-align:start;line-height:1.4;scroll-margin:90px}.tick:disabled{opacity:1}
@@ -128,17 +128,45 @@ onion:['بصل','كيلو',0],tomato:['طماطم','كيلو',0],potato:['بطا
 meat:['لحم','كيلو',1],mince:['لحم مفروم','كيلو',1],chicken:['دجاج','كيلو',1],fish:['سمك','كيلو',1],
 yogurt:['زبادي','كيلو',2],egg:['بيض','حبة',2],cheese:['جبنة بيضاء','كيلو',2],milk:['حليب','لتر',2],
 oil:['زيت','لتر',3],rice:['رز','كيلو',3],flour:['دقيق','كيلو',3],pasta:['مكرونة','كيلو',3],lentil:['عدس','كيلو',3],ful:['فول','كيلو',3],paste:['صلصة طماطم','علبة',3],waika:['ويكة','كيلو',3],peanut:['دكوة','كيلو',3],bread:['خبز','ربطة',3],
+carrot:['جزر','كيلو',0],colorpep:['فلفل رومي ملون','حبة',0],greenpep:['فلفلية خضراء (فلفل رومي أخضر)','حبة',0],redonion:['بصل أحمر','كيلو',0],lettuce:['خس','حبة',0],parsley:['بقدونس','ربطة',0],mint:['نعناع','ربطة',0],okra:['بامية','كيلو',0],peas:['بازلاء','كيلو',0],
+mushroom:['فطر','علبة',0],cabbage:['ملفوف','حبة',0],cauliflower:['قرنبيط','حبة',0],spinach:['سبانخ','ربطة',0],avocado:['أفوكادو','حبة',0],banana:['موز','كيلو',0],dates:['تمر','كيلو',0],breast:['صدور دجاج','كيلو',1],chickcut:['دجاج مقطع منزوع الجلد','كيلو',1],
+wholechick:['دجاجة كاملة','حبة',1],meatcut:['لحمة مقطعة','كيلو',1],liver:['كبدة','كيلو',1],sausage:['سجق','كيلو',1],shrimp:['روبيان','كيلو',1],wings:['أجنحة دجاج','كيلو',1],labneh:['لبنة','كيلو',2],mozzarella:['موزريلا','كيلو',2],cookcream:['كريمة طبخ','علبة',2],
+qishta:['قشطة','علبة',2],meltcheese:['جبنة سايلة','علبة',2],butter:['زبدة','علبة',2],halloumi:['جبنة حلوم','علبة',2],cheddar:['جبنة شيدر شرائح','علبة',2],tahini:['طحينة','علبة',3],tuna:['تونة','علبة',3],bechamel:['بشمل','كيس',3],chickpeacan:['حمص معلب','علبة',3],
+chickpea:['حمص حب','كيلو',3],fulcan:['فول معلب','علبة',3],beans:['فاصوليا بيضاء','كيلو',3],corn:['ذرة معلبة','علبة',3],lasagna:['شرائح لازانيا','علبة',3],noodles:['نودلز','كيس',3],vermicelli:['شعيرية','كيس',3],freekeh:['فريكة','كيلو',3],bulgur:['برغل','كيلو',3],
+oats:['شوفان','علبة',3],toast:['خبز توست','كيس',3],tortilla:['خبز تورتيلا','كيس',3],burgerbun:['خبز برجر','كيس',3],samosa:['رقائق سمبوسة','كيس',3],breadcrumbs:['بقسماط','علبة',3],yeast:['خميرة','علبة',3],bakingpowder:['باكنج باودر','علبة',3],sugar:['سكر','كيلو',3],
+honey:['عسل','علبة',3],olives:['زيتون','علبة',3],zaatar:['زعتر','كيس',3],mayo:['مايونيز','علبة',3],hotsauce:['شطة سائلة','علبة',3],soy:['صوص صويا','علبة',3],molasses:['دبس رمان','علبة',3],sesameoil:['زيت سمسم','علبة',3],vineleaves:['ورق عنب','علبة',3],
 dishsoap:['صابون مواعين','لتر',5],laundry:['صابون غسيل','كيلو',5],softener:['منعم ملابس','لتر',5],bleach:['كلور','لتر',5],floorclean:['منظف أرضيات','لتر',5],bathclean:['منظف حمام','حبة',5],glassclean:['منظف زجاج','حبة',5],handsoap:['صابون يدين','حبة',5],sponge:['إسفنج مواعين','حبة',5],tissue:['مناديل','علبة',5],trashbags:['أكياس نفايات','ربطة',5]}).map(([k,[name,unit,cat]])=>[k,{name,unit,cat,price:null}]));
+// k: b فطور، l غداء، s مقبلات
 const DISH=Object.fromEntries([
-['tagalia','ملاح تقلية','mince onion paste waika oil garlic'],['rob','ملاح روب','yogurt mince onion waika oil garlic'],
-['molokhia','ملوخية باللحم','molokhia meat onion garlic tomato oil'],['rijla','رجلة','rijla meat lentil onion garlic lemon oil'],
-['damaa','دمعة لحم','meat onion tomato paste oil garlic'],['damaac','دمعة دجاج','chicken onion tomato paste oil garlic'],
-['kabsa','كبسة دجاج','chicken rice onion tomato paste oil garlic'],['salona','صالونة خضار','potato zucchini eggplant tomato onion paste oil'],
-['makarona','مكرونة بالبشاميل','pasta mince milk flour onion paste oil'],['fish','سمك مقلي ورز','fish rice lemon flour oil garlic'],
-['gurrasa','قراصة','flour oil'],['aswad','سلطة أسود','eggplant peanut tomato onion lemon oil garlic'],
-['salad','سلطة خضراء','tomato cucumber onion pepper lemon greens'],['ful','فول','ful onion tomato cheese oil bread'],
-['adas','عدس','lentil onion garlic oil bread'],['shak','بيض بالطماطم','egg tomato onion oil bread'],['bataa','بطاطس محمرة','potato oil']
-].map(([id,name,s])=>[id,{name,ings:s.split(' ').map(i=>({i}))}]));
+['tagalia','ملاح تقلية','mince onion paste waika oil garlic','l'],['rob','ملاح روب','yogurt mince onion waika oil garlic','l'],['molokhia','ملوخية باللحم','molokhia meat onion garlic tomato oil','l'],
+['rijla','رجلة','rijla meat lentil onion garlic lemon oil','l'],['damaa','دمعة لحم','meat onion tomato paste oil garlic','l'],['damaac','دمعة دجاج','chicken onion tomato paste oil garlic','l'],
+['kabsa','كبسة دجاج','chicken rice onion tomato paste oil garlic','l'],['salona','صالونة خضار','potato zucchini eggplant tomato onion paste oil','l'],['makarona','مكرونة بالبشاميل','pasta mince milk flour onion paste oil','l'],
+['fish','سمك مقلي ورز','fish rice lemon flour oil garlic','l'],['gurrasa','قراصة','flour oil','l'],['aswad','سلطة أسود','eggplant peanut tomato onion lemon oil garlic','s'],
+['salad','سلطة خضراء','tomato cucumber onion pepper lemon greens','s'],['ful','فول','ful onion tomato cheese oil bread','b'],['adas','عدس','lentil onion garlic oil bread','b'],
+['shak','بيض بالطماطم','egg tomato onion oil bread','b'],['bataa','بطاطس محمرة','potato oil','s'],['tamiya','طعمية','chickpea onion garlic greens bread oil','b'],
+['fulegg','فول بالبيض والجبنة','fulcan egg cheese onion tomato oil bread','b'],['omelet','أومليت بالخضار والجبنة','egg greenpep mushroom onion mozzarella','b'],['eggpotato','مفركة بطاطس بالبيض','potato egg onion oil bread','b'],
+['cheesetoast','توست بالبيض والجبنة','toast egg cheddar butter','b'],['pancake','بان كيك بالعسل','flour egg milk bakingpowder honey','b'],['frenchtoast','توست فرنسي','toast egg milk honey butter','b'],
+['oatsb','شوفان بالموز والعسل','oats milk banana honey','b'],['labnehz','ساندويتش لبنة وزعتر','labneh zaatar bread cucumber olives','b'],['liverb','كبدة بالبصل والفلفلية','liver onion greenpep garlic lemon bread','b'],
+['sausegg','سجق بالبيض','sausage egg tomato bread oil','b'],['fatteh','فتة حمص','chickpeacan yogurt tahini bread garlic lemon','b'],['tunasand','ساندويتش تونة وذرة','tuna mayo corn toast lettuce','b'],
+['halloumib','حلوم مشوي بالخضار','halloumi tomato cucumber bread','b'],['avotoast','توست أفوكادو وبيض','toast avocado egg lemon','b'],['cheesepie','فطاير جبنة','flour yeast milk cheese egg oil','b'],
+['balila','بليلة حمص بالتمر','chickpea dates sesameoil','b'],['ligeimat','لقيمات','flour yeast sugar oil','b'],['dajajwrap','تورتيلا بالبيض والخضار','tortilla egg colorpep onion mozzarella','b'],
+['asida','عصيدة بملاح روب','flour yogurt mince onion waika oil','l'],['bamia','بامية باللحم','okra meat onion tomato paste garlic','l'],['agashe','أقاشي دجاج','breast peanut onion lemon tomato oil','l'],
+['halla','كباب حلة','meatcut onion garlic lemon oil bread','l'],['mandi','مندي دجاج','wholechick rice onion oil','l'],['biryani','برياني دجاج','chickcut rice yogurt onion tomato garlic lemon','l'],
+['maqluba','مقلوبة','chickcut rice eggplant potato onion oil','l'],['kofta','كفتة بالصينية','mince potato tomato onion parsley paste','l'],['koshari','كشري','rice lentil pasta chickpeacan onion paste garlic oil','l'],
+['moussaka','مسقعة باللحم المفروم','eggplant mince tomato onion greenpep paste','l'],['alfredo','باستا ألفريدو بالدجاج','pasta breast cookcream mushroom garlic butter','l'],['bolognese','مكرونة باللحم المفروم','pasta mince onion tomato paste garlic','l'],
+['lasagnad','لازانيا','lasagna mince onion paste bechamel milk mozzarella','l'],['shawarma','شاورما دجاج','breast yogurt garlic lemon lettuce bread','l'],['burger','برجر لحم','mince burgerbun cheddar lettuce tomato onion potato','l'],
+['fajita','فاهيتا دجاج','breast colorpep onion tortilla lemon','l'],['currychick','كاري دجاج بالكريمة','breast cookcream onion tomato garlic rice','l'],['chicktray','صينية دجاج بالبطاطس والخضار','chickcut potato carrot onion lemon garlic','l'],
+['mahshi','محشي كوسة وباذنجان','zucchini eggplant rice mince tomato paste parsley','l'],['fasolia','فاصوليا باللحم ورز','beans meat onion paste garlic rice','l'],['bazella','بازلاء بالجزر واللحم','peas carrot meat onion paste rice','l'],
+['shrimprice','روبيان بالرز','shrimp rice onion tomato colorpep garlic','l'],['fishtray','صينية سمك بالخضار','fish potato tomato colorpep lemon garlic','l'],['freekehd','فريكة بالدجاج','freekeh wholechick onion oil','l'],
+['pizza','بيتزا بالخضار','flour yeast mozzarella paste colorpep olives mushroom','l'],['noodled','نودلز بالدجاج والخضار','noodles breast carrot colorpep soy garlic','l'],['sabanikh','سبانخ باللحم ورز','spinach meat onion garlic lemon rice','l'],
+['hummus','حمص بالطحينة','chickpeacan tahini lemon garlic oil','s'],['mutabbal','متبل باذنجان','eggplant tahini yogurt lemon garlic','s'],['tabbouleh','تبولة','parsley bulgur tomato mint lemon onion oil','s'],
+['fattoush','فتوش','lettuce tomato cucumber bread lemon molasses','s'],['dakwas','سلطة دكوة','tomato peanut onion lemon oil','s'],['cacik','سلطة زبادي بالخيار','yogurt cucumber mint garlic','s'],
+['coleslaw','كول سلو','cabbage carrot mayo lemon','s'],['tunasalad','سلطة تونة وذرة','tuna corn lettuce mayo lemon','s'],['pastasalad','سلطة مكرونة','pasta corn colorpep mayo olives','s'],
+['sambmeat','سمبوسة لحمة','samosa mince onion oil','s'],['sambcheese','سمبوسة جبنة','samosa cheese parsley oil','s'],['springroll','لفائف خضار مقرمشة','samosa cabbage carrot onion soy oil','s'],
+['lentilsoup','شوربة عدس','lentil onion carrot garlic lemon','s'],['mushsoup','شوربة فطر بالكريمة','mushroom cookcream onion butter flour','s'],['chicksoup','شوربة دجاج بالشعيرية','breast vermicelli carrot onion lemon','s'],
+['wingsd','أجنحة دجاج بالصوص','wings hotsauce honey garlic butter','s'],['friescheese','بطاطس بالجبنة','potato meltcheese oil','s'],['qarnabit','قرنبيط مقلي بالطحينة','cauliflower tahini lemon garlic oil','s'],
+['mozzsticks','أصابع موزريلا','mozzarella egg breadcrumbs flour oil','s'],['vineleavesd','ورق عنب','vineleaves rice tomato onion parsley lemon molasses','s']
+].map(([id,name,s,k])=>[id,{name,k,ings:s.split(' ').map(i=>({i}))}]));
 
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c,12)},plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return ymd(d)};
@@ -153,7 +181,10 @@ const COLS=['dishes','items','days','weeks','prefs'],S=Object.fromEntries(COLS.m
 let db=null,ready=false,local=false,failed='',tab='week',start=null,find='',draft=null,tid,onlyLeft=false;
 const pend={},chain={};
 const cfg=()=>({cur:'ريال',first:2,budget:null,...S.prefs.main});
-const items=()=>({...ITEMS,...S.items}),dishes=()=>({...DISH,...S.dishes});
+let IC=null,DC=null,AL={}; // بتتصفر مع كل رسم. AL: مكون جاهز عنده نفس اسم مكون أضافه المستخدم، فنستخدم حق المستخدم
+const items=()=>{if(IC)return IC;const own={};for(const i in S.items)if(!ITEMS[i])own[norm(S.items[i].name)]=i;AL={};const o={...ITEMS,...S.items};for(const i in ITEMS)if(!S.items[i]){const j=own[norm(ITEMS[i].name)];if(j){AL[i]=j;delete o[i]}}return IC=o};
+const dishes=()=>{if(DC)return DC;items();const o={...DISH,...S.dishes};for(const k in o)if(o[k].ings?.some(g=>AL[g.i]))o[k]={...o[k],ings:o[k].ings.map(g=>AL[g.i]?{...g,i:AL[g.i]}:g)};return DC=o};
+const KIND={l:'غداء',b:'فطور',s:'مقبلات'},kind=d=>KIND[d.k]?d.k:'l';
 const week=(k=start)=>({have:{},got:{},extra:{},pk:{},rc:{},...S.weeks[k]}),dayOf=k=>({b:[],l:[],d:[],...S.days[k]});
 const stap=()=>({...S.prefs.staples?.list}),setStap=l=>put('prefs','staples',{list:l});
 // الأحجام: سعر كل حجم محفوظ براه، وpk هو الكمية الفعلية البتشتريها (بتغلب على حساب الطبخات)
@@ -168,7 +199,7 @@ const first=k=>plus(k,-((dt(k).getDay()-cfg().first+7)%7)),money=n=>f(n)+' '+cfg
 
 function put(col,id,val){
   if(!ready)return;
-  const p=col+'/'+id,old=S[col][id];S[col][id]=val;draw();
+  const p=col+'/'+id,old=S[col][id];S[col][id]=val;IC=DC=null;draw();
   if(local){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('ما قدرت أحفظ في هذا المتصفح')}return}
   pend[p]=(pend[p]||0)+1;
   chain[p]=(chain[p]||Promise.resolve()).then(()=>db.doc(p).set(val)).catch(()=>{if(S[col][id]===val){if(old)S[col][id]=old;else delete S[col][id];draw()}toast('التعديل ما اتحفظ. تأكدي من النت أو من صلاحية التعديل')}).finally(()=>pend[p]--);
@@ -206,6 +237,7 @@ $('main').addEventListener('touchend',e=>{if(!ok||(window.visualViewport?.scale|
 function unzoom(){setTimeout(()=>{if((window.visualViewport?.scale||1)<1.02||document.activeElement?.matches('input,textarea,select'))return;const m=document.querySelector('meta[name=viewport]'),c=m.content;if(/maximum/.test(c))return;m.content=c+',maximum-scale=1';setTimeout(()=>m.content=c,400)},120)}
 document.addEventListener('focusout',unzoom);
 function drawTop(){
+  IC=DC=null;
   const L=shopping().filter(e=>!e.have),A0=rcs().reduce((s,x)=>s+adj(x),0),total=L.reduce((s,e)=>s+(e.cost||0),A0),spent=L.reduce((s,e)=>s+e.paid+(e.got?e.rest||0:0),A0),miss=L.filter(e=>e.rest==null).length,B=budget();
   const o=dt(plus(start,6)),mo=d=>d.toLocaleDateString('ar-u-nu-latn-ca-gregory',{day:'numeric',month:'long'});
   $('wk').textContent=mo(dt(start))+' – '+mo(o);$('prev').disabled=start<=first(BEGIN);$('today').hidden=start===home();
@@ -226,7 +258,7 @@ function draw(){
   drawTop();if(hold){late=true;return}late=false;const a=document.activeElement;
   if($('main').contains(a)&&a.matches('input:not([type=checkbox])')){ // لا نبني القائمة أثناء الكتابة
     if($('alll'))$('alll').innerHTML=allHtml();
-    if(tab==='lib')$('libl').innerHTML=libHtml(find,'view');return}
+    if(tab==='lib')$('libl').innerHTML=libHtml(find,'view',lf);return}
   const id=a?.id;$('main').innerHTML=!ready?'':empty()+({week:weekHtml,shop:shopHtml,clean:shopHtml,lib:libPage})[tab]();
   if(id&&!$('dlg').open&&$('main').querySelector('#'+CSS.escape(id)))$(id).focus({preventScroll:true});
 }
@@ -264,16 +296,19 @@ function shopHtml(){
   if(!cl){const c=shopping().filter(e=>e.it.cat===CLEAN&&!e.have&&!e.got).length;if(c)h+=`<button class="more2" data-a="goclean">وعندك ${c} في لستة المنظفات</button>`}
   return h+(cl?'':rcHtml())}
 function rcHtml(){const L=rcs();if(APP&&!L.length)return'';return `<section class="stap rcs"><h2>الفواتير</h2>${APP?'':'<p class="mut">صوّري الفاتورة، والأغراض بتنضاف وبتتخصم من ميزانية الأسبوع.</p>'}${L.length?`<ul>${L.map(x=>`<li><button data-a="openrc" data-id="${x.id}" id="rc-${x.id}"><span>${esc(x.store||'فاتورة')}${x.date?' <small>'+esc(x.date)+'</small>':''}</span><b>${esc(money(x.pay))}</b></button></li>`).join('')}</ul>`:''}${APP?'':'<button class="pri" data-a="snap">تصوير الفاتورة</button>'}</section>`}
-function libHtml(q,act){const L=Object.entries(dishes()).filter(([,d])=>!d.gone&&norm(d.name).includes(norm(q))).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ar'));
-  const card=([id,d])=>`<button data-a="${act}" data-id="${id}"><b>${esc(d.name)}</b><span class="mut">${esc(d.ings.map(g=>items()[g.i]?.name).filter(Boolean).join('، '))}${link(d.url)?'<br>معاها رابط الطريقة':''}</span></button>`;
-  const mine=L.filter(([id])=>!DISH[id]),pre=L.filter(([id])=>DISH[id]);
-  return '<h2>وصفاتي</h2>'+(mine.map(card).join('')||`<p class="mut">${q?'ما في وصفة بالاسم ده.':'لسه ما في وصفات هنا. أضيفي وصفة جديدة وحتظهر في المكان ده.'}</p>`)+(pre.length?'<h2>طبخات جاهزة</h2>'+pre.map(card).join(''):'')}
+let lf='mine'; // تبويب الوصفات
+const kseg=(on,ks)=>`<div class="seg ks" style="--n:${ks.length}" role="tablist">${ks.map(k=>`<button role="tab" data-a="kind" data-v="${k}" aria-selected="${on===k}">${k==='mine'?'وصفاتي':KIND[k]}</button>`).join('')}</div>`;
+function libHtml(q,act,f){const n=norm(q),L=Object.entries(dishes()).filter(([,d])=>!d.gone&&(n?norm(d.name).includes(n):f==='mine'||kind(d)===f)).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ar'));
+  const card=([id,d])=>`<button data-a="${act}" data-id="${id}"><b>${esc(d.name)}</b><span class="mut">${n?KIND[kind(d)]+': ':''}${esc(d.ings.map(g=>items()[g.i]?.name).filter(Boolean).join('، '))}${link(d.url)?'<br>معاها رابط الطريقة':''}</span></button>`;
+  const mine=L.filter(([id])=>!DISH[id]),pre=f==='mine'&&!n?[]:L.filter(([id])=>DISH[id]);
+  if(n&&!L.length)return '<p class="mut">ما في وصفة بالاسم ده.</p>';
+  return (mine.length?(f==='mine'&&!n?'':'<h2>وصفاتي</h2>')+mine.map(card).join(''):f==='mine'&&!n?'<p class="mut">لسه ما في وصفات هنا. أضيفي وصفة جديدة وحتظهر في المكان ده.</p>':'')+(pre.length?'<h2>اقتراحات</h2>'+pre.map(card).join(''):'')}
 const link=u=>{const m=String(u||'').match(/https?:\/\/[^\s<>"']+/i);if(m)return m[0].replace(/^http:/i,'https:');return/^(\w+\.)*tiktok\.com\/\S+$/i.test(String(u||'').trim())?'https://'+String(u).trim():''};
 const linkBtn=d=>link(d.url)?`<a class="lnk" href="${esc(link(d.url))}" target="_blank" rel="noopener noreferrer">شوفي طريقة الطبخ</a>`:'';
 const ingRows=d=>`<h3 style="margin-top:16px">المكونات</h3><ul class="names">${d.ings.map(g=>items()[g.i]).filter(Boolean).map(it=>`<li>${esc(it.name)}</li>`).join('')}</ul>`;
 function view(id){const d=dishes()[id];ctx={dish:id};const t=ymd(new Date());
-  open(`<h2>${esc(d.name)}</h2>${linkBtn(d)}${ingRows(d)}<div class="two"><label>اليوم<select id="vk">${[0,1,2,3,4,5,6].map(n=>{const k=plus(start,n),o=dt(k);return`<option value="${k}" ${k===t?'selected':''}>${DAYS[o.getDay()]} ${o.getDate()}/${o.getMonth()+1}</option>`}).join('')}</select></label><label>الوجبة<select id="vm">${Object.entries(MEALS).map(([m,n])=>`<option value="${m}" ${m==='l'?'selected':''}>${n}</option>`).join('')}</select></label></div><div class="row acts"><button class="pri" data-a="addto">أضيفيها للأسبوع</button><button data-a="edit" data-id="${esc(id)}">تعديل الوصفة</button>${close}</div>`)}
-const libPage=()=>`<div class="row tools"><button class="pri" data-a="edit">وصفة جديدة</button></div><input id="find" type="search" placeholder="ابحثي عن طبخة" aria-label="ابحثي عن طبخة" value="${esc(find)}"><p class="mut" style="margin-top:10px">اضغطي على أي وصفة عشان تشوفي مكوناتها وتضيفيها للأسبوع.</p><div class="lib" id="libl">${libHtml(find,'view')}</div>`;
+  open(`<h2>${esc(d.name)}</h2>${linkBtn(d)}${ingRows(d)}<div class="two"><label>اليوم<select id="vk">${[0,1,2,3,4,5,6].map(n=>{const k=plus(start,n),o=dt(k);return`<option value="${k}" ${k===t?'selected':''}>${DAYS[o.getDay()]} ${o.getDate()}/${o.getMonth()+1}</option>`}).join('')}</select></label><label>الوجبة<select id="vm">${Object.entries(MEALS).map(([m,n])=>`<option value="${m}" ${m===(kind(d)==='b'?'b':'l')?'selected':''}>${n}</option>`).join('')}</select></label></div><div class="row acts"><button class="pri" data-a="addto">أضيفيها للأسبوع</button><button data-a="edit" data-id="${esc(id)}">تعديل الوصفة</button>${close}</div>`)}
+const libPage=()=>`<div class="row tools"><button class="pri" data-a="edit">وصفة جديدة</button></div>${kseg(lf,['mine','l','b','s'])}<input id="find" type="search" placeholder="ابحثي عن طبخة" aria-label="ابحثي عن طبخة" value="${esc(find)}"><p class="mut" style="margin-top:10px">اضغطي على أي وصفة عشان تشوفي مكوناتها وتضيفيها للأسبوع.</p><div class="lib" id="libl">${libHtml(find,'view',lf)}</div>`;
 
 const D=$('dlg'),open=h=>{D.style.transform='';D.innerHTML=h.replace(/^<h2>([\s\S]*?)<\/h2>/,'<div class="dh"><h2>$1</h2><button class="x" data-a="close" aria-label="إغلاق"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>');if(!D.open)D.showModal();D.scrollTop=0};
 D.addEventListener('close',()=>{if(D.open)return;unzoom();draft=null;ctx=null;rv=null;ctl?.abort()});
@@ -288,18 +323,18 @@ D.addEventListener('pointerdown',e=>{out=outside(e);const h=e.target.closest('.d
 D.addEventListener('click',e=>{if(out&&outside(e))shut();out=false});
 D.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);D.style.transform=dy?`translateY(${dy}px)`:''});
 const end=e=>{if(y0==null)return;y0=null;D.style.transform='';if(dy>80&&e.type==='pointerup')shut()};D.addEventListener('pointerup',end);D.addEventListener('pointercancel',end)}
-function pick(k,m){ctx={k,m};open(`<h2>${MEALS[m]} ${DAYS[dt(k).getDay()]}</h2><label>بحث<input id="pf" type="search"></label><div class="lib" id="pl">${libHtml('','choose')}</div><div class="row acts"><button data-a="edit" data-back="1">طبخة جديدة</button>${close}</div>`)}
+function pick(k,m,f){f??=m==='l'&&dayOf(k).l.some(e=>dishes()[e.id]&&kind(dishes()[e.id])==='l')?'s':m;ctx={k,m,f};open(`<h2>${MEALS[m]} ${DAYS[dt(k).getDay()]}</h2>${m==='l'?kseg(f,['l','s']):''}<label>بحث<input id="pf" type="search"></label><div class="lib" id="pl">${libHtml('','choose',f)}</div><div class="row acts"><button data-a="edit" data-back="1">طبخة جديدة</button>${close}</div>`)}
 function entry(k,m,i){const e=dayOf(k)[m][i],x=dishes()[e?.id];if(!x)return;ctx={k,m,i,dish:e.id};
-  open(`<h2>${esc(x.name)}</h2><p>${MEALS[m]} ${DAYS[dt(k).getDay()]}</p>${linkBtn(x)}${ingRows(x)}<div class="row acts"><button class="pri" data-a="edit" data-id="${esc(e.id)}">تعديل المكونات</button><button data-a="unplan">شيليها من اليوم</button>${close}</div>`)}
-function edit(id,back){const x=dishes()[id];draft={id:id||null,back,name:x?.name||'',url:x?.url||'',rows:x?x.ings.filter(g=>items()[g.i]).map(g=>({n:items()[g.i].name})):[{n:''},{n:''},{n:''}]};clean=work();drawEdit()}
+  open(`<h2>${esc(x.name)}</h2><p>${MEALS[m]} ${DAYS[dt(k).getDay()]}</p>${linkBtn(x)}${ingRows(x)}<div class="row acts"><button class="pri" data-a="edit" data-id="${esc(e.id)}">تعديل المكونات</button>${m==='l'?`<button data-a="pick" data-k="${k}" data-m="l" data-f="s">+ مقبلات</button>`:''}<button data-a="unplan">شيليها من اليوم</button>${close}</div>`)}
+function edit(id,back){const x=dishes()[id];draft={id:id||null,back,k:x?kind(x):back?.f||(KIND[lf]?lf:'l'),name:x?.name||'',url:x?.url||'',rows:x?x.ings.filter(g=>items()[g.i]).map(g=>({n:items()[g.i].name})):[{n:''},{n:''},{n:''}]};clean=work();drawEdit()}
 const known=n=>{const t=norm(n);return t&&Object.entries(items()).find(([,i])=>norm(i.name)===t)};
-function drawEdit(err=''){open(`<h2>${draft.id?'تعديل الطبخة':'طبخة جديدة'}</h2><label>اسم الطبخة<input id="dn" value="${esc(draft.name)}"></label><label>رابط طريقة الطبخ (اختياري)<input id="dl2" inputmode="url" dir="ltr" value="${esc(draft.url)}" placeholder="https://"></label><h3 style="margin-top:16px">المكونات</h3><datalist id="dl">${Object.values(items()).map(i=>`<option value="${esc(i.name)}">`).join('')}</datalist>${draft.rows.map((r,i)=>`<div class="ing"><input list="dl" id="n${i}" data-r="n" data-i="${i}" value="${esc(r.n)}" placeholder="اسم المكون" aria-label="اسم المكون"><button data-a="delrow" data-i="${i}" aria-label="احذفي المكون">×</button></div>`).join('')}<div class="row" style="margin-top:10px"><button data-a="addrow">+ مكون</button></div><p class="err" role="alert">${esc(err)}</p><div class="row acts"><button class="pri" data-a="savedish">حفظ الطبخة</button>${draft.id?'<button data-a="deldish">حذف الطبخة</button>':''}${close}</div>`)}
+function drawEdit(err=''){open(`<h2>${draft.id?'تعديل الطبخة':'طبخة جديدة'}</h2><label>اسم الطبخة<input id="dn" value="${esc(draft.name)}"></label><label>رابط طريقة الطبخ (اختياري)<input id="dl2" inputmode="url" dir="ltr" value="${esc(draft.url)}" placeholder="https://"></label><label>نوع الوصفة<select id="dk">${Object.entries(KIND).map(([k,n])=>`<option value="${k}" ${k===draft.k?'selected':''}>${n}</option>`).join('')}</select></label><h3 style="margin-top:16px">المكونات</h3><datalist id="dl">${Object.values(items()).map(i=>`<option value="${esc(i.name)}">`).join('')}</datalist>${draft.rows.map((r,i)=>`<div class="ing"><input list="dl" id="n${i}" data-r="n" data-i="${i}" value="${esc(r.n)}" placeholder="اسم المكون" aria-label="اسم المكون"><button data-a="delrow" data-i="${i}" aria-label="احذفي المكون">×</button></div>`).join('')}<div class="row" style="margin-top:10px"><button data-a="addrow">+ مكون</button></div><p class="err" role="alert">${esc(err)}</p><div class="row acts"><button class="pri" data-a="savedish">حفظ الطبخة</button>${draft.id?'<button data-a="deldish">حذف الطبخة</button>':''}${close}</div>`)}
 function saveDish(){
   const rows=draft.rows.filter(r=>r.n.trim()),bad=m=>{const y=D.scrollHeight;drawEdit(m);D.scrollTop=y};
   if(!draft.name.trim())return bad('اكتبي اسم الطبخة.');if(draft.url.trim()&&!link(draft.url))return bad('الرابط ما صحيح. انسخيه كامل من تيك توك.');if(!rows.length)return bad('أضيفي مكون واحد على الأقل.');
   const ings=[],made={};
   for(const r of rows){const k=known(r.n),t=norm(r.n),i=k?k[0]:made[t]??=uid();if(!k&&!items()[i])put('items',i,{name:r.n.trim(),unit:'حبة',cat:4,price:null});if(!ings.some(g=>g.i===i))ings.push({i})}
-  const id=draft.id||uid(),b=draft.back;put('dishes',id,{name:draft.name.trim(),ings,url:link(draft.url)});
+  const id=draft.id||uid(),b=draft.back;put('dishes',id,{name:draft.name.trim(),k:draft.k,ings,url:link(draft.url)});
   if(b)plan(b.k,b.m,id);D.close();toast('اتحفظت الطبخة')}
 function plan(k,m,id){const d=dayOf(k);put('days',k,{...d,[m]:[...d[m],{id}]})}
 const setW=o=>put('weeks',start,{...week(),...o});
@@ -387,7 +422,7 @@ const A={
   snap:()=>$('rcf').click(),saverc:saveRc,
   openrc:({id})=>{const x=week().rc[id];if(!x)return;rv={id,store:x.store,date:x.date,total:String(x.pay),lines:x.lines.map(l=>{const it=items()[l.i],q=l.q?String(l.q):'';return{on:true,raw:l.raw||'',n:it?.name||'',u:it?.unit||'حبة',s:l.s,q,q0:q,c:String(l.c),cat:it?.cat??4,sure:true}})};clean=work();review()},
   delrc:()=>{const w=week(),rc={...w.rc};delete rc[rv.id];D.close();put('weeks',start,{...w,rc});toast('اتحذفت الفاتورة ورجع مبلغها',()=>put('weeks',start,w))},
-  close:shut,jump:({k})=>$('d-'+k).scrollIntoView({behavior:calm.matches?'auto':'smooth'}),pick:b=>pick(b.k,b.m),entry:b=>entry(b.k,b.m,+b.i),
+  close:shut,jump:({k})=>$('d-'+k).scrollIntoView({behavior:calm.matches?'auto':'smooth'}),pick:b=>pick(b.k,b.m,b.f),kind:({v})=>{if(D.open){ctx.f=v;$('pf').value='';D.querySelectorAll('.ks button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('pl').innerHTML=libHtml('','choose',v)}else if(v!==lf||find)move(0,()=>{lf=v;find='';draw()})},entry:b=>entry(b.k,b.m,+b.i),
   choose:b=>{const{k,m}=ctx;plan(k,m,b.id);entry(k,m,dayOf(k)[m].length-1);toast('اتضافت، ومكوناتها دخلت لستة السوق')},
   view:b=>view(b.id),addto:()=>{const k=$('vk').value;plan(k,$('vm').value,ctx.dish);D.close();toast('اتضافت ليوم '+DAYS[dt(k).getDay()]+'، ومكوناتها دخلت لستة السوق')},
   unplan:()=>{const{k,m,i}=ctx,d=dayOf(k);put('days',k,{...d,[m]:d[m].filter((_,j)=>j!==i)});D.close();toast('اتشالت من اليوم',()=>put('days',k,d))},
@@ -415,11 +450,11 @@ const A={
   savecfg:()=>{const mid=plus(start,3);put('prefs','main',{...cfg(),cur:$('av').value.trim()||'ريال',first:+$('cf').value});start=first(mid);D.close();draw()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ready)A[b.dataset.a](b.dataset);const t=e.target.closest('[data-tab]');if(t)goTab(t.dataset.tab)});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='sfind'){sfind=t.value;$('alll').innerHTML=allHtml()}if(t.id==='find'){find=t.value;$('libl').innerHTML=libHtml(find,'view')}
-  if(t.id==='pf')$('pl').innerHTML=libHtml(t.value,'choose');
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='sfind'){sfind=t.value;$('alll').innerHTML=allHtml()}if(t.id==='find'){find=t.value;$('libl').innerHTML=libHtml(find,'view',lf)}
+  if(t.id==='pf')$('pl').innerHTML=libHtml(t.value,'choose',ctx.f);
   if(t.id==='zc'){const v=num(t.value);ctx.s=v>0?v:null;fillBuy(true)}if(t.id==='zp'){if(ctx.s)ctx.typed[ctx.s]=t.value;fillBuy()}
   if(rv){if(t.id==='vt')rv.total=t.value;const l=rv.lines[t.dataset.i];if(t.dataset.v){l[t.dataset.v]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.v==='n'){const k=known(t.value);if(k){l.u=k[1].unit;$('vu'+t.dataset.i).textContent='('+l.u+')'}}}rvFill()}
-  if(draft){if(t.id==='dl2')draft.url=t.value;if(t.id==='dn')draft.name=t.value;if(t.dataset.r)draft.rows[t.dataset.i].n=t.value}
+  if(draft){if(t.id==='dl2')draft.url=t.value;if(t.id==='dn')draft.name=t.value;if(t.id==='dk')draft.k=t.value;if(t.dataset.r)draft.rows[t.dataset.i].n=t.value}
   if(t.id==='xn'){const k=known(t.value);$('xu').disabled=!!k;if(k)$('xu').value=k[1].unit}});
 document.addEventListener('change',e=>{const t=e.target,i=t.dataset.i;if(t.id==='rcf'){const F=[...t.files];t.value='';if(F.length&&ready)readRc(F);return}if(t.dataset.c==='size'){if(t.value==='other'){buy(i);draw()}else if(t.value==='need')upd(i,{pk:null});else if(t.value){upd(i,{pk:{s:+t.value,n:week().pk[i]?.n||1}});keep(i,+t.value)}}
   if(t.dataset.c==='unit')setUnit(i,t.value)});
@@ -440,10 +475,10 @@ async function load(){
     if(!s.metadata?.fromCache)seen.add(c);if(ready)draw();else if(seen.size===COLS.length){clearTimeout(t);done()}},()=>{failed='ما قدرت أحمّل بياناتك. افتحي الصفحة من جديد.';drawTop()});
 }
 let saved=null;
-const boot=d=>{if(d?.tab){tab=d.tab;sub=d.sub||'list';saved=d.start;find=d.find||'';draft=d.draft||null;rv=d.rv||null}load()};
+const boot=d=>{if(d?.tab){tab=d.tab;sub=d.sub||'list';lf=d.lf||'mine';saved=d.start;find=d.find||'';draft=d.draft||null;rv=d.rv||null}load()};
 $('main').addEventListener('focusout',()=>setTimeout(()=>{if(!$('main').contains(document.activeElement))draw()},0));
 start=home();drawTop();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)draw()});
-const hot=self.claude?.hot;hot?.snapshot?.(()=>({tab,sub,start,find,draft,rv}));
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({tab,sub,lf,start,find,draft,rv}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script><script>navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script></body></html>

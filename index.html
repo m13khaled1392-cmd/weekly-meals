@@ -194,12 +194,13 @@ const rel=n=>{clearTimeout(ht);ht=setTimeout(()=>{hold=false;if(late)draw()},n)}
 addEventListener('pointerdown',()=>{clearTimeout(ht);hold=true},true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>rel(400),true);
 addEventListener('click',()=>{hold=false;if(late)rel(0)},true);addEventListener('keydown',e=>{if(e.key==='Tab'){hold=true;rel(30)}},true);
 const calm=matchMedia('(prefers-reduced-motion:reduce)'); // ما تتحرك main كلها (animate): بتعطّل الضغط في كروم
+const empty=()=>APP&&!Object.keys(S.dishes).length&&!Object.keys(stap()).length?`<section class="stap" id="mv"><h2>انقلي بياناتك</h2><p class="mut">وصفاتك ومشترياتك في صفحة Claude. افتحيها، ومن «الإعدادات» اضغطي «نسخ بياناتي»، وارجعي هنا.</p><button class="pri" data-a="restore" style="margin-top:12px">إدخال بياناتي</button></section>`:'';
 function draw(){
   drawTop();if(hold){late=true;return}late=false;const a=document.activeElement;
   if($('main').contains(a)&&a.matches('input:not([type=checkbox])')){ // لا نبني القائمة أثناء الكتابة
     if($('alll'))$('alll').innerHTML=allHtml();
     if(tab==='lib')$('libl').innerHTML=libHtml(find,'view');return}
-  const id=a?.id;$('main').innerHTML=!ready?'':({week:weekHtml,shop:shopHtml,clean:shopHtml,lib:libPage})[tab]();
+  const id=a?.id;$('main').innerHTML=!ready?'':empty()+({week:weekHtml,shop:shopHtml,clean:shopHtml,lib:libPage})[tab]();
   if(id&&!$('dlg').open&&$('main').querySelector('#'+CSS.escape(id)))$(id).focus({preventScroll:true});
 }
 function weekHtml(){
@@ -224,7 +225,7 @@ function rowCtl(i,e){const it=items()[i],n=esc(it.name),z=SIZES[it.unit],on=e&&!
 const allRow=(i,m)=>`<div class="li pick${m[i]&&!m[i].have?' on':''}"><b>${esc(items()[i].name)}</b><span class="ctl">${rowCtl(i,m[i])}</span></div>`;
 function allHtml(){const m=Object.fromEntries(shopping().map(e=>[e.id,e])),ok=i=>items()[i]&&inTab(i)&&norm(items()[i].name).includes(norm(sfind)),nm=(a,b)=>items()[a].name.localeCompare(items()[b].name,'ar');
   const A0=[...new Set([...Object.keys(stap()),...Object.keys(m)])].filter(ok).sort(nm),B0=tab==='clean'?Object.keys(ITEMS).filter(i=>ITEMS[i].cat===CLEAN&&!A0.includes(i)&&!(i in stap())&&ok(i)):[];
-  return byCat(A0,i=>items()[i].cat,i=>allRow(i,m))+(B0.length?`<h3>اقتراحات</h3><div class="lst">${B0.map(i=>allRow(i,m)).join('')}</div>`:'')||'<p class="mut" style="margin-top:12px">ما لقيت شيء بالاسم ده. أضيفيه من «شيء جديد».</p>'}
+  return byCat(A0,i=>items()[i].cat,i=>allRow(i,m))+(B0.length?`<h3>اقتراحات</h3><div class="lst">${B0.map(i=>allRow(i,m)).join('')}</div>`:'')||`<p class="mut" style="margin-top:12px">${sfind?'ما لقيت شيء بالاسم ده. أضيفيه من «شيء جديد».':'قائمتك لسه فاضية. أضيفي أغراضك من «شيء جديد».'}</p>`}
 function shopHtml(){
   const cl=tab==='clean',L=shopping().filter(e=>inTab(e.id)),need=L.filter(e=>!e.have&&!e.got),done=L.filter(e=>!e.have&&e.got),home=L.filter(e=>e.have&&e.dish);
   let h=`${cl?`<p class="sum">${esc(money(cleanSum()))} <small>منظفات من ميزانية الأسبوع</small></p>`:''}<div class="seg" role="tablist"><button role="tab" data-a="sub" data-v="list" aria-selected="${sub==='list'}">${cl?'لستة المنظفات':'لستة السوق'}${need.length?` (${need.length})`:''}</button><button role="tab" data-a="sub" data-v="all" aria-selected="${sub==='all'}">اختاري الأغراض</button></div>`;
@@ -350,7 +351,8 @@ function saveRc(){
 
 const A={
   backup:async()=>{const t=JSON.stringify({app:'meals',v:1,data:Object.fromEntries(COLS.map(c=>[c,S[c]]))});try{await navigator.clipboard.writeText(t);D.close();toast('اتنسخت بياناتك كلها')}catch{open('<h2>بياناتك</h2><p class="mut">اضغطي ضغطة طويلة، ثم تحديد الكل ونسخ.</p><textarea id="bt" rows="8" readonly aria-label="بياناتك"></textarea>');$('bt').value=t}},
-  restore:()=>open('<h2>إدخال بيانات</h2><p class="mut">ألصقي هنا البيانات النسختيها. حتحل محل الموجود في الجوال ده.</p><textarea id="bt" rows="8" dir="ltr" aria-label="البيانات"></textarea><p class="err" id="ae" role="alert"></p><div class="row acts"><button class="pri" data-a="dorestore">إدخال</button></div>'),
+  restore:()=>open('<h2>إدخال بيانات</h2><p class="mut">ألصقي هنا البيانات النسختيها. حتحل محل الموجود في الجوال ده.</p><button data-a="paste" style="margin-top:12px">لصق</button><textarea id="bt" rows="6" dir="ltr" aria-label="البيانات"></textarea><p class="err" id="ae" role="alert"></p><div class="row acts"><button class="pri" data-a="dorestore">إدخال</button></div>'),
+  paste:async()=>{try{$('bt').value=await navigator.clipboard.readText();$('ae').textContent=''}catch{$('ae').textContent='اضغطي ضغطة طويلة في الخانة واختاري لصق.'}},
   dorestore:()=>{let o;try{o=JSON.parse($('bt').value.trim())}catch{}const ob=x=>x&&typeof x==='object'&&!Array.isArray(x);
     if(!local||o?.app!=='meals'||!COLS.every(c=>ob(o.data?.[c])&&Object.values(o.data[c]).every(ob)))return $('ae').textContent='البيانات دي ما كاملة. ارجعي انسخيها تاني من «نسخ بياناتي».';
     const old=JSON.stringify(S),load=x=>{COLS.forEach(c=>S[c]=x[c]);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('ما قدرت أحفظ في هذا الجوال')}start=home();draw()};load(o.data);D.close();toast('دخلت بياناتك',()=>load(JSON.parse(old)))},
